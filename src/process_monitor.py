@@ -25,14 +25,14 @@ def monitor_processes():
         ) as process:
 
             for line in process.stdout:
-                if "KernelGuard:" not in line:
-                    continue
-
-                match = re.search(r"\s*(.+)-(\d+)\s+\[\d+\]", line)
+                match = re.search(
+                    r"KernelGuard:\s+PID=(\d+)\s+COMM=(\S+)",
+                    line
+                )
 
                 if match:
-                    process_name = match.group(1).strip()
-                    process_id = match.group(2)
+                    process_id = match.group(1)
+                    process_name = match.group(2)
                     current_time = datetime.now().strftime("%H:%M:%S")
 
                     print(
