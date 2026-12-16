@@ -2,6 +2,7 @@
 import subprocess
 import re
 from datetime import datetime
+from event_logger import log_process_event
 
 
 def monitor_processes():
@@ -33,6 +34,9 @@ def monitor_processes():
                 if match:
                     process_id = match.group(1)
                     process_name = match.group(2)
+
+                    log_process_event(process_name, process_id)
+
                     current_time = datetime.now().strftime("%H:%M:%S")
 
                     print(
