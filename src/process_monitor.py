@@ -3,13 +3,22 @@ import subprocess
 import re
 from datetime import datetime
 from event_logger import log_process_event
+from event_filter import filter_process_event
 
 
 def monitor_processes():
     print("=" * 55)
     print("             KERNELGUARD PROCESS MONITOR")
     print("=" * 55)
-    print(f"{'TIME':<12}{'PROCESS':<22}{'PID':<10}")
+
+    filter_name = input(
+        "Enter process name to filter (or press Enter for all): "
+    ).strip()
+
+    if filter_name == "":
+        filter_name = None
+
+    print(f"\n{'TIME':<12}{'PROCESS':<22}{'PID':<10}")
     print("-" * 55)
     print("Monitoring process execution events...")
     print("Press Ctrl+C to stop.\n")
@@ -35,6 +44,9 @@ def monitor_processes():
                     process_id = match.group(1)
                     process_name = match.group(2)
 
+                    if not filter_process_event(process_name, filter_name):
+                        continue
+
                     log_process_event(process_name, process_id)
 
                     current_time = datetime.now().strftime("%H:%M:%S")
@@ -52,3 +64,4 @@ def monitor_processes():
 
 if __name__ == "__main__":
     monitor_processes()
+
