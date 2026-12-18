@@ -2,14 +2,16 @@
 import subprocess
 import re
 from datetime import datetime
+
 from event_logger import log_process_event
 from event_filter import filter_process_event
+from event_severity import classify_process_severity
 
 
 def monitor_processes():
-    print("=" * 55)
+    print("=" * 70)
     print("             KERNELGUARD PROCESS MONITOR")
-    print("=" * 55)
+    print("=" * 70)
 
     filter_name = input(
         "Enter process name to filter (or press Enter for all): "
@@ -18,8 +20,11 @@ def monitor_processes():
     if filter_name == "":
         filter_name = None
 
-    print(f"\n{'TIME':<12}{'PROCESS':<22}{'PID':<10}")
-    print("-" * 55)
+    print(
+        f"\n{'TIME':<12}{'PROCESS':<18}"
+        f"{'PID':<10}{'SEVERITY':<12}"
+    )
+    print("-" * 70)
     print("Monitoring process execution events...")
     print("Press Ctrl+C to stop.\n")
 
@@ -47,14 +52,17 @@ def monitor_processes():
                     if not filter_process_event(process_name, filter_name):
                         continue
 
+                    severity = classify_process_severity(process_name)
+
                     log_process_event(process_name, process_id)
 
                     current_time = datetime.now().strftime("%H:%M:%S")
 
                     print(
                         f"{current_time:<12}"
-                        f"{process_name:<22}"
-                        f"{process_id:<10}",
+                        f"{process_name:<18}"
+                        f"{process_id:<10}"
+                        f"{severity:<12}",
                         flush=True
                     )
 
@@ -64,4 +72,3 @@ def monitor_processes():
 
 if __name__ == "__main__":
     monitor_processes()
-
