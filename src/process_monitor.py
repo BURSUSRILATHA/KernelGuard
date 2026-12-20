@@ -1,4 +1,3 @@
-
 import subprocess
 import re
 from datetime import datetime
@@ -6,9 +5,13 @@ from datetime import datetime
 from event_logger import log_process_event
 from event_filter import filter_process_event
 from event_severity import classify_process_severity
+from event_stats import EventStatistics
 
 
 def monitor_processes():
+
+    stats = EventStatistics()
+
     print("=" * 70)
     print("             KERNELGUARD PROCESS MONITOR")
     print("=" * 70)
@@ -24,6 +27,7 @@ def monitor_processes():
         f"\n{'TIME':<12}{'PROCESS':<18}"
         f"{'PID':<10}{'SEVERITY':<12}"
     )
+
     print("-" * 70)
     print("Monitoring process execution events...")
     print("Press Ctrl+C to stop.\n")
@@ -40,6 +44,7 @@ def monitor_processes():
         ) as process:
 
             for line in process.stdout:
+
                 match = re.search(
                     r"KernelGuard:\s+PID=(\d+)\s+COMM=(\S+)",
                     line
@@ -49,12 +54,20 @@ def monitor_processes():
                     process_id = match.group(1)
                     process_name = match.group(2)
 
-                    if not filter_process_event(process_name, filter_name):
+                    if not filter_process_event(
+                        process_name, filter_name
+                    ):
                         continue
 
-                    severity = classify_process_severity(process_name)
+                    severity = classify_process_severity(
+                        process_name
+                    )
 
-                    log_process_event(process_name, process_id)
+                    stats.update(severity)
+
+                    log_process_event(
+                        process_name, process_id
+                    )
 
                     current_time = datetime.now().strftime("%H:%M:%S")
 
@@ -68,6 +81,7 @@ def monitor_processes():
 
     except KeyboardInterrupt:
         print("\nKernelGuard monitoring stopped.")
+        stats.display_summary()
 
 
 if __name__ == "__main__":
