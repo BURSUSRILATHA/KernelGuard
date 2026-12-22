@@ -54,6 +54,25 @@
 - Implemented an automatic monitoring summary displayed when monitoring stops.
 - Tested the statistics feature using live eBPF process events.
 - Verified the monitoring summary with 35 total events.
+- ### Day 7 – 21 December 2026: CSV Process Event Search
+
+- Created a separate process event search module (`event_search.py`).
+- Implemented searching of recorded process events from the CSV log.
+- Added partial process-name matching.
+- Implemented case-insensitive searching.
+- Displayed matching timestamps, process names, and process IDs.
+- Added a message when no matching records are found.
+- Tested the search feature with different process names.
+
+### Day 8 – 22 December 2026: Process Activity Report
+
+- Created a process activity report module (`event_report.py`).
+- Implemented total process event counting.
+- Added unique process counting.
+- Implemented process-wise event frequency statistics.
+- Identified the most frequently recorded process.
+- Generated a summary using the existing CSV event log.
+- Successfully tested the report with 288 recorded events and 31 unique processes.
 
 ### Current Project Status
 
