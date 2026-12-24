@@ -73,17 +73,57 @@
 - Identified the most frequently recorded process.
 - Generated a summary using the existing CSV event log.
 - Successfully tested the report with 288 recorded events and 31 unique processes.
+- ### Day 9 – 23 December 2026: Severity-Based Event Filtering
 
-### Current Project Status
+- Created a separate severity filtering module (`severity_filter.py`).
+- Implemented reading process records from the existing CSV event log.
+- Reused the existing process severity classifier to determine INFO and WARNING levels.
+- Added options to display INFO events or WARNING events.
+- Displayed timestamps, process names, process IDs, and calculated severity for matching events.
+- Added matching event counts and messages when no events match the selected severity.
+- Tested INFO filtering, WARNING filtering, and invalid menu input.
 
-KernelGuard currently supports:
+### Day 10 – 24 December 2026: Process Activity Report Export
 
-- eBPF-based process execution monitoring.
-- Process ID and process name detection.
-- Timestamp-based event display.
-- CSV event logging.
-- Process-name filtering.
-- Rule-based INFO and WARNING severity classification.
-- Process event statistics and monitoring summary.
+- Enhanced the existing process activity report module (`event_report.py`).
+- Implemented automatic text-file export of process activity reports.
+- Included total process event counts and unique process counts.
+- Added process-wise event frequency details.
+- Identified the most frequently recorded process.
+- Saved the generated report to `logs/process_activity_report.txt`.
+- Updated `.gitignore` to exclude generated CSV and TXT report files.
+- Tested the report export successfully using 288 events and 31 unique processes.
 
+## Current Project Status
+
+- Project Name: KernelGuard – eBPF-Powered Runtime Security Sandbox
+- Development Period: 14 December 2026 – 14 January 2027
+- Development Environment: WSL2 Ubuntu
+- Programming Language: Python
+- Monitoring Technology: eBPF
+- Completed Development Days: 10/10
+- GitHub Repository: https://github.com/BURSUSRILATHA/KernelGuard
+- GitHub Branch: main
+- Project Status: 10 development commit days completed successfully.
+
+### Implemented Features
+
+1. eBPF-based process execution monitoring.
+2. Process ID and process name capture.
+3. CSV-based process event logging.
+4. Process-name filtering.
+5. Rule-based severity classification.
+6. Process event statistics and monitoring summary.
+7. CSV process event searching.
+8. Process activity reporting.
+9. Severity-based event filtering.
+10. Process activity report export to a text file.
+
+### Next Steps
+
+- Improve project documentation.
+- Perform additional testing.
+- Prepare the final project report.
+- Prepare the project presentation.
+- Complete the final project demonstration.
 **Note:** Severity classification currently uses a simple process-name watchlist. It is not a full malware detection or runtime enforcement system.
