@@ -4,3 +4,4 @@ __pycache__/
 *.o
 
 logs/*.csv
+logs/*.txt
