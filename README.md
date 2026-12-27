@@ -102,19 +102,49 @@
 - Updated the development progress documentation.
 - Added descriptions of the Day 9 and Day 10 features.
 - Improved the project development history for final review.
+- ### Day 12 – 26 December 2026: Additional Testing and Validation
+
+- Created a separate `tests` directory.
+- Added test cases for process severity classification.
+- Added test cases for process-name filtering.
+- Added test cases for event statistics.
+- Successfully executed all three test modules.
+- Verified Python syntax compilation for source and test files.
+- Committed and pushed the testing updates to GitHub.
+
+### Day 13 – 27 December 2026: Process Event Date Filtering
+
+- Created a separate date filtering module (`date_filter.py`).
+- Implemented filtering of recorded process events using start and end dates.
+- Displayed matching timestamps, process names, and process IDs.
+- Added validation for incorrect date formats.
+- Prevented invalid date ranges where the start date is after the end date.
+- Tested the feature successfully using the existing CSV event log.
+- Committed and pushed the changes to GitHub.
 
 ## Current Project Status
 
 - Project Name: KernelGuard – eBPF-Powered Runtime Security Sandbox
-- Development Period: 14 December 2026 – 14 January 2027
-- Development Environment: WSL2 Ubuntu
-- Programming Language: Python
-- Monitoring Technology: eBPF
-- Completed Development Days: 10/10
-- GitHub Repository: https://github.com/BURSUSRILATHA/KernelGuard
-- GitHub Branch: main
-- Project Status: 10 development commit days completed successfully.
+- Development Progress: 13 Days Completed
+- GitHub Repository: [KernelGuard](https://github.com/BURSUSRILATHA/KernelGuard)
+- Completed Features:
+  - eBPF-based process execution monitoring
+  - Process ID and name capture
+  - CSV event logging
+  - Process-name filtering
+  - Rule-based severity classification
+  - Event statistics and monitoring summary
+  - CSV process event search
+  - Process activity report
+  - Severity-based event filtering
+  - Text file report export
+  - README documentation updates
+  - Additional testing and validation
+  - Process event date filtering
 
+- GitHub Status: Changes successfully pushed to the main branch.
+- Working Tree: Clean
+- Remaining Project Work: Further development, testing, documentation, project report, and final presentation.
 ### Implemented Features
 
 1. eBPF-based process execution monitoring.
