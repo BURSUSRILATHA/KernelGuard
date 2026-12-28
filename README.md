@@ -121,6 +121,16 @@
 - Prevented invalid date ranges where the start date is after the end date.
 - Tested the feature successfully using the existing CSV event log.
 - Committed and pushed the changes to GitHub.
+- ### Day 14 – 28 December 2026: Process Event Sorting
+
+- Created a separate process event sorting module (`event_sort.py`).
+- Implemented sorting by timestamp in ascending order.
+- Implemented alphabetical sorting by process name.
+- Implemented numerical sorting by process ID (PID).
+- Added a menu-based interface for selecting sorting options.
+- Tested all three sorting methods using 288 recorded process events.
+- Verified Python syntax compilation successfully.
+- Committed and pushed the changes to GitHub.
 
 ## Current Project Status
 
