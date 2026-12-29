@@ -131,6 +131,16 @@
 - Tested all three sorting methods using 288 recorded process events.
 - Verified Python syntax compilation successfully.
 - Committed and pushed the changes to GitHub.
+- ### Day 15 – 29 December 2026: Process Event JSON Export
+
+- Created a separate JSON export module (`event_export.py`).
+- Implemented conversion of recorded CSV process events into JSON format.
+- Successfully exported 288 process events.
+- Validated the generated JSON file.
+- Verified exported event records.
+- Updated `.gitignore` to exclude generated JSON log files.
+- Verified Python syntax compilation successfully.
+- Committed and pushed the changes to GitHub.
 
 ## Current Project Status
 
