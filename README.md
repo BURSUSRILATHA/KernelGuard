@@ -141,6 +141,17 @@
 - Updated `.gitignore` to exclude generated JSON log files.
 - Verified Python syntax compilation successfully.
 - Committed and pushed the changes to GitHub.
+- ### Day 16 – 30 December 2026: Process Event JSON Search
+
+- Created a separate JSON search module (`json_search.py`).
+- Implemented process-name searching in the existing JSON event log.
+- Added case-insensitive partial matching.
+- Displayed matching timestamps, process names, and process IDs (PID).
+- Added a message for searches with no matching records.
+- Tested lowercase, uppercase, and non-matching search terms.
+- Successfully verified 13 matching Python process events.
+- Verified Python syntax compilation successfully.
+- Committed and pushed the changes to GitHub.
 
 ## Current Project Status
 
