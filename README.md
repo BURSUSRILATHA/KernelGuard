@@ -152,6 +152,17 @@
 - Successfully verified 13 matching Python process events.
 - Verified Python syntax compilation successfully.
 - Committed and pushed the changes to GitHub.
+- ### Day 17 – 31 December 2026: JSON Log Validation
+
+- Created a separate JSON validation module (`json_validator.py`).
+- Implemented JSON log file loading and validation.
+- Checked the JSON structure to ensure it contains a list of events.
+- Verified required fields: Timestamp, Process Name, and PID.
+- Counted valid and invalid event records.
+- Tested the validator using 288 process event records.
+- Successfully validated all 288 records with zero invalid records.
+- Verified Python syntax compilation successfully.
+- Committed and pushed the changes to GitHub.
 
 ## Current Project Status
 
