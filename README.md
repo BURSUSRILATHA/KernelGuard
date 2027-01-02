@@ -163,6 +163,30 @@
 - Successfully validated all 288 records with zero invalid records.
 - Verified Python syntax compilation successfully.
 - Committed and pushed the changes to GitHub.
+- ### Day 18 – 1 January 2027: JSON Event Statistics
+
+- Created a separate JSON statistics module (`json_stats.py`).
+- Implemented analysis of recorded JSON process events.
+- Displayed total event records and valid process records.
+- Calculated the number of unique process names.
+- Generated process-wise event counts.
+- Identified the most frequently recorded process.
+- Tested successfully using 288 JSON records and 31 unique process names.
+- Identified `wslpath` as the most frequent process with 93 events.
+- Verified Python syntax compilation successfully.
+- Committed and pushed the changes to GitHub.
+- ### Day 19 – 2 January 2027: JSON Event Filtering
+
+- Created a separate JSON filtering module (`json_filter.py`).
+- Implemented process-name filtering from the JSON event log.
+- Added case-insensitive partial matching.
+- Displayed matching timestamps, process names, and PIDs.
+- Displayed the total number of matching events.
+- Added handling for searches with no matching records.
+- Tested lowercase, uppercase, and non-matching search terms.
+- Successfully verified 13 matching Python process events.
+- Verified Python syntax compilation successfully.
+- Committed and pushed the changes to GitHub.
 
 ## Current Project Status
 
